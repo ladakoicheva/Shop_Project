@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from "../../redux/type";
 import { openLoading, closeLoading } from "../../redux/loading/loading";
 import type { productI } from "../../../types/types";
 import { ImageProduct } from "../../utils/Image";
+import { convector } from "../../utils/convector";
 
 export default function CurrentProductPage() {
   const [currentProduct, setCurrentProduct] = useState<productI | null>(null);
@@ -33,8 +34,9 @@ export default function CurrentProductPage() {
     getCurrentProduct();
   }, [params.uid, params.id]);
 
-  const { user } = useAppSelector((s) => s.auth);
+  const { user, settings, rates } = useAppSelector((s) => s.auth);
   const shopUid = params.uid || user?.uid;
+  const price = currentProduct ? convector(settings.currency, currentProduct.currency, currentProduct.price, rates) : null;
 
   return (
     <>
@@ -69,8 +71,8 @@ export default function CurrentProductPage() {
               </div>
 
               <div className={styles.priceRow}>
-                <h2 className={styles.price}>{currentProduct.price?.toLocaleString()}</h2>
-                <span className={styles.currency}>{currentProduct.currency || 'UAH'}</span>
+                <h2 className={styles.price}>{price === null ? 'Exchange rate unavailable' : price.toFixed(2)}</h2>
+                {price !== null && <span className={styles.currency}>{settings.currency}</span>}
               </div>
 
               <div className={styles.actionRow}>

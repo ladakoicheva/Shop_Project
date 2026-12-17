@@ -32,7 +32,7 @@ export default function FilterProducts({ filterProducts, products }:props) {
 
   useEffect(() => {
     filterProducts(searchValue, selectedCategory, price)
-  }, [searchValue, selectedCategory, price])
+  }, [searchValue, selectedCategory, price, filterProducts])
 
   return (
     <div className={styles.filterProducts}>

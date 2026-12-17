@@ -30,10 +30,10 @@ export default function useUserChatLogical() {
   //   const res = await clientGetMessages(email);
   //   if(res.ok) setMessages(res.data as messageDataUserI )
   // }
-  const sendMessage = async () => {
+  const sendMessage = async (file: File | null = null) => {
     const userEmail = user?.email!;
-     if (!userEmail || !messageToSend.trim() ) return
-    const res = await clientSendMessage(userEmail, messageToSend);
+     if (!userEmail || (!messageToSend.trim() && !file) ) return
+    const res = await clientSendMessage(userEmail, messageToSend, file, user.uid!);
     
     if (res.ok) { 
       setMessages({ ...messages, ...res.data });
@@ -62,17 +62,8 @@ export default function useUserChatLogical() {
       
       setMessages(data);
 
-      if(length === 0) return
-     
-      
-      // if (lastMessageLS && lastMessageLS.id === lastMessage.id) return;
-        //  if (lastMessage.is) dispatch(setIsIncoming());
-
-     
-
-
-     
-      
+      const length = Object.keys(data).length;
+      if (length === 0) return
     }
 
     const unsubscribe = connectLiveChatClient(callback, user?.email);
@@ -112,8 +103,22 @@ export default function useUserChatLogical() {
               styles.messageTextClient
               
             }
-          
-          >{messageItem.message}
+          >
+            {messageItem.file && (
+              <a
+                className={styles.fileLink}
+                href={messageItem.file}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  className={styles.fileImage}
+                  src={messageItem.file}
+                  alt="Attached file"
+                />
+              </a>
+            )}
+            {messageItem.message && <div>{messageItem.message}</div>}
           </div>
         </li>
     
@@ -178,7 +183,7 @@ export default function useUserChatLogical() {
       ref,
       memoMessages,
       isLoadingNeeded,
-      // messages,
+      messages,
       // user,
       messageToSend,
       updateValue,

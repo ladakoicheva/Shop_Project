@@ -44,7 +44,7 @@
   aspect-ratio: 4 / 3;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  border-radius: 16px;
   padding: 32px;
   display: flex;
   align-items: center;
@@ -63,7 +63,7 @@
   width: 50%;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  border-radius: 16px;
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -93,7 +93,7 @@
 .stockBadge {
   background-color: rgba(16, 185, 129, 0.15);
   border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #10B981;
+  color: var(--accent-stock);
   padding: 4px 12px;
   border-radius: 9999px;
   font-size: 0.78rem;
@@ -104,7 +104,7 @@
 .outOfStockBadge {
   background-color: rgba(239, 68, 68, 0.15);
   border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #EF4444;
+  color: var(--accent-danger);
   padding: 4px 12px;
   border-radius: 9999px;
   font-size: 0.78rem;
@@ -140,7 +140,7 @@
 }
 
 .ratingValue {
-  color: #EAB308;
+  color: #854D0E;
   font-size: 0.85rem;
   font-weight: 700;
   font-family: var(--mono);
@@ -184,7 +184,7 @@
   justify-content: center;
   gap: 8px;
   padding: 14px 24px;
-  border-radius: 14px;
+  border-radius: 12px;
   background-color: var(--bg-interactive);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
@@ -204,7 +204,7 @@
   align-items: center;
   background-color: var(--bg-interactive);
   border: 1px solid var(--border-subtle);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 4px;
 }
 
@@ -241,7 +241,7 @@
 .buyNowBtn {
   flex: 1;
   padding: 14px 24px;
-  border-radius: 14px;
+  border-radius: 12px;
   background-color: var(--accent-brand);
   border: none;
   color: #ffffff;

@@ -2,7 +2,7 @@ import type{ historyI } from "../../../types/types";
 
 export interface historyStateI{
   history: historyI[]
-  total:number
+  totals: Record<string, number>
 }
 export interface historyArchiveArgsI{
   uid: string,

@@ -51,6 +51,7 @@ export interface historyI {
   id: string
   isArchived: boolean
   totalSum:number
+  currency?: string
   products: Omit<productI,'inStock'|'category'|'rating'>[]
 
 }

@@ -1,4 +1,3 @@
-import { createPortal } from 'react-dom';
 import styles from './ProductsForm.module.css';
 import { useFormik } from 'formik';
 import IOSSwitch from '../../Switch';
@@ -9,11 +8,12 @@ import { ImageProduct } from '../../../utils/Image';
 import UseProductsFormLogical from './UseProductsFormLogical';
 
 type props = {
-  onClose: () => void,
-  product:productI
+  onClose?: () => void,
+  product?: productI,
+  isPage?: boolean
 }
 
-function ProductsForm({ onClose, product }: props) {
+function ProductsForm({ onClose, product, isPage = false }: props) {
     const  {
       auth,
       img,
@@ -48,9 +48,8 @@ function ProductsForm({ onClose, product }: props) {
   });
 
 
-  const modalContent = (
-    <div className={styles.backdrop} onClick={() => onClose && onClose()}>
-      <form className={styles.productForm} onSubmit={formik.handleSubmit} onClick={(e) => e.stopPropagation()}>
+  const formContent = (
+      <form className={`${styles.productForm} ${isPage ? styles.pageForm : ''}`} onSubmit={formik.handleSubmit} onClick={(e) => e.stopPropagation()}>
         {product && <span onClick={onClose} className={styles.close}>×</span>}
         <h1>{product ? 'Edit Product' : 'Add Product'} </h1>
         <hr className={styles.divider} style={{ width: '100%' }} />
@@ -60,20 +59,20 @@ function ProductsForm({ onClose, product }: props) {
         </div>}
 
         <label htmlFor="name">Product name</label>
-        <input onChange={formik.handleChange} value={formik.values.name} id='name' type="text" placeholder='product`s name' />
+        <input onChange={formik.handleChange} value={formik.values.name} id='name' type="text" placeholder="Product name" />
 
         {formik.touched.name && formik.errors.name ? (
           <div>{formik.errors.name}</div>
         ) : null}
 
         <label htmlFor="category" >Category</label>
-        <input onChange={formik.handleChange} value={formik.values.category} id='category' placeholder='product`s category' type="text" />
+        <input onChange={formik.handleChange} value={formik.values.category} id='category' placeholder="Product category" type="text" />
 
         {formik.touched.category && formik.errors.category ? (
           <div>{formik.errors.category}</div>
         ) : null}
         <label htmlFor="price">Price</label>
-        <input onChange={formik.handleChange} value={formik.values.price} min="0" max="1000000" step="0.01" id='price' placeholder='product`s price' type="number" />
+        <input onChange={formik.handleChange} value={formik.values.price} min="0" max="1000000" step="0.01" id='price' placeholder="Product price" type="number" />
 
         {formik.touched.price && formik.errors.price ? (
           <div>{formik.errors.price}</div>
@@ -84,13 +83,13 @@ function ProductsForm({ onClose, product }: props) {
           <option value="USD">USD</option>
         </select>
 
-        <label htmlFor="inStock">in Stock</label>
+        <label htmlFor="inStock">In stock</label>
         <IOSSwitch onChange={formik.handleChange} checked={formik.values.inStock} id='inStock' />
 
         <label htmlFor="rating">Rating (1-5)</label>
         <input onChange={formik.handleChange} value={formik.values.rating} min="1" max="5" step="0.5" id='rating' type="range" />
 
-        <div>{formik.values.rating}</div>
+        <div className={styles.ratingValueBadge}>{formik.values.rating}</div>
 
         {formik.touched.rating && formik.errors.rating ? (
           <div>{formik.errors.rating}</div>
@@ -99,10 +98,21 @@ function ProductsForm({ onClose, product }: props) {
         <button type='submit'> Save</button>
 
       </form>
-    </div>
   );
 
-  return createPortal(modalContent, document.body);
+  if (isPage) {
+    return (
+      <main className={styles.page}>
+        {formContent}
+      </main>
+    );
+  }
+
+  return (
+    <div className={styles.backdrop} onClick={() => onClose && onClose()}>
+      {formContent}
+    </div>
+  );
 }
 
 

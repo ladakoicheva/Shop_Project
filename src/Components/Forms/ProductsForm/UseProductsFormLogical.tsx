@@ -10,8 +10,8 @@ import { editProduct } from "../../../services/firebase/db/products";
 import { updateBasketEditProduct } from "../../../redux/basket/basket";
 
 type props = {
-  onClose: () => void,
-  product:productI
+  onClose?: () => void,
+  product?: productI
 }
 export default function UseProductsFormLogical({ product,onClose }:props) {
 
@@ -59,7 +59,7 @@ export default function UseProductsFormLogical({ product,onClose }:props) {
   
           dispatch(updateBasketEditProduct(basketCopy))
         }
-        if (res.ok) onClose()
+        if (res.ok) onClose?.()
       }
   
   

@@ -58,13 +58,13 @@ function ProductCard({ product, onEdit, style, basketContext ,auth, isFavorit}:p
         <Link to={`product/${product.id}`}>
           <div className={styles.img} >
             <ImageProduct src={product.img} alt={product.name} />
-            <span className={styles.inStockSpan} style={{ color: `${product.inStock ? 'green' : 'red'}` }}>{product.inStock ? '◉ in Stock' : '◉ out of Stock'} </span>
+            <span className={`${styles.inStockSpan} ${!product.inStock ? styles.outOfStock : ''}`}>{product.inStock ? '◉ in Stock' : '◉ out of Stock'} </span>
           </div>
         </Link>
 
         <div className={styles.product}>
           
-          <h3 style={{ color: style.namecolor, fontSize: `${style.namefontSize}px` }}>{product.name}</h3>
+          <h3 style={{ color: style.namecolor === "rgba(255,242,242)" ? "var(--text-primary)" : style.namecolor, fontSize: `${style.namefontSize}px` }}>{product.name}</h3>
           <div className={styles.rating}>
             <Image src={isFavorit ? images.star.on : images.star.off} defaultSRC={images.star.off} onClick={onFavClick} className='fav' alt="favorite star" />
           </div>
@@ -73,7 +73,7 @@ function ProductCard({ product, onEdit, style, basketContext ,auth, isFavorit}:p
         <section className={styles.info}>
 
           <div className={styles.buyInfo}  >
-            <Price style = {style} product ={product} rates ={rates} />
+            <Price style={style} product={product} rates={rates} currency={auth.settings.currency} />
             
             <div className={styles.basketBtns} >
               <button onClick={basketContext.addToBasket} >+</button>
@@ -101,6 +101,7 @@ const getIsRender = (prev: props, next: props) => {
   if (prevCount !== nextCount) return false
   if (prev.isFavorit !== next.isFavorit) return false
   if(prev.product !== next.product) return false
+  if (prev.style !== next.style || prev.auth.user !== next.auth.user || prev.auth.rates !== next.auth.rates || prev.auth.settings.currency !== next.auth.settings.currency) return false
 
  
   

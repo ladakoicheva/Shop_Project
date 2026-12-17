@@ -26,20 +26,20 @@ interface typeI{
 const typesConfig:typesConfigI = {
   bg: {
     type: styleConfig.bg,
-    text: 'Цвет фона'
+    text: 'Background color'
 
   },
   color: {
     type: styleConfig.color,
-    text: 'Цвет текста'
+    text: 'Text color'
   },
   padding: {
     type: styleConfig.padding,
-    text: 'Отступы'
+    text: 'Spacing'
   },
   fontSize: {
     type: styleConfig.fontSize,
-    text: 'Размер текста'
+    text: 'Text size'
   },
 }
 

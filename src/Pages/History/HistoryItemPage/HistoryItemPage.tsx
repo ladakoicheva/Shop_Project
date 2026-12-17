@@ -76,7 +76,7 @@ export function HistoryItemPage() {
 
         <div className='history-total-group'>
           <span className='total-label'>Total Amount:</span>
-          <h3 className='history-total'>{currentItem.totalSum.toLocaleString()} UAH</h3>
+          <h3 className='history-total'>{currentItem.totalSum.toFixed(2)} {currentItem.currency || 'UAH'}</h3>
         </div>
       </div>
     </div>

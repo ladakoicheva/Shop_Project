@@ -4,8 +4,8 @@ type props = {
 }
 
 export default function ShopName({ name, color }: props) {
-  const isDarkColor = !color || color === 'black' || color === '#000000' || color === 'rgba(0,0,0,1)' || color === 'rgba(0, 0, 0, 1)';
-  const textColor = isDarkColor ? 'var(--text-primary)' : color;
+  const isDefaultColor = !color || color === 'black' || color === '#000000' || color === 'rgba(0,0,0,1)' || color === 'rgba(0, 0, 0, 1)' || color === 'rgba(255,242,242)';
+  const textColor = isDefaultColor ? 'var(--text-primary)' : color;
 
   return (
     <div className='filterBg'>

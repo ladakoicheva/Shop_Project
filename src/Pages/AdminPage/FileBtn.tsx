@@ -5,7 +5,7 @@ import { ImageFile } from '../../utils/Image';
 
 type props = {
   getFile: (data: { imgFile: File, url: string }|null) => void,
-  messages: messageDataI
+  messages: messageDataI | unknown
   
 }
 

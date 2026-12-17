@@ -1,40 +1,62 @@
 import style from './BasketProductCard.module.css'
 import type { productI } from '../../../../types/types'
 import { ImageProduct } from '../../../utils/Image'
-import  { memo } from 'react'
+import { convector } from '../../../utils/convector'
 
 type props = {
   data: {count:number,product:productI},
   deleteFromBasket:()=>void,
   addToBasket:()=>void,
+  currency: string,
+  rates: { [rate: string]: number },
   
 }
 
 
- function BasketProductCard({ data , deleteFromBasket ,addToBasket }:props) {
+function BasketProductCard({ data, deleteFromBasket, addToBasket, currency, rates }: props) {
+  const unitPrice = convector(currency, data.product.currency, data.product.price, rates);
 
   return (
-    <>
-      <article className={style.basketProductCard}>
-        <div className={style.basketProductCard__wrapper}>
+    <article className={style.basketProductCard}>
+      <div className={style.basketProductCard__wrapper}>
+        
+        {/* Left Image Section */}
+        <div className={style.imageContainer}>
           <div className={style.basketProductCard__image}>
-            <ImageProduct src={data.product.img!} alt="productImg" className='' />
+            <ImageProduct src={data.product.img!} alt="productImg" className="" />
           </div>
-          <div className={style.basketProductCard__productName}><h3>{data.product.name} </h3></div>
-
-          <div className={style.basketProductCard__productQuantity}><div className={style.basketBtn}><button onClick ={addToBasket}>+</button><span>{data.count}</span><button onClick={deleteFromBasket}>-</button></div> </div>
-          <div className={style.basketProductCard__productPrice}><p>{(data.product.price * data.count).toFixed(2)} {data.product.currency}</p></div>
         </div>
 
+        {/* Middle Content Section */}
+        <div className={style.middleContent}>
+          <h3 className={style.productName}>{data.product.name}</h3>
+          <p className={style.sellerText}>Seller: {data.product.category || "Shop"}</p>
+          <div className={style.bonusBadge}>
+            <svg className={style.bonusIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="2" y="4" width="20" height="16" rx="2" strokeWidth="2"/>
+              <path d="M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" strokeWidth="2"/>
+            </svg>
+            <span className={style.bonusText}>+5% bonus</span>
+          </div>
+        </div>
 
-      </article>
-    </>
+        {/* Quantity Control Section */}
+        <div className={style.quantitySection}>
+          <div className={style.basketBtn}>
+            <button onClick={deleteFromBasket}>-</button>
+            <span className={style.countValue}>{data.count}</span>
+            <button onClick={addToBasket}>+</button>
+          </div>
+        </div>
+
+        {/* Right Price Section */}
+        <div className={style.priceSection}>
+          <span className={style.currentPrice}>{unitPrice === null ? 'Exchange rate unavailable' : `${(unitPrice * data.count).toFixed(2)} ${currency}`}</span>
+        </div>
+
+      </div>
+    </article>
   )
 }
 
-const getIsRender = (prev: props, next: props): boolean => {
-  if (prev.data.count !== next.data.count) return false
-  return true
-}
-
-export default memo(BasketProductCard, getIsRender)
+export default BasketProductCard

@@ -7,7 +7,7 @@ import type { historyArchiveArgsI } from "./type"
 
 const initialState:historyStateI = {
   history: [],
-  total: 0,
+  totals: {},
 };
 
 const history = createSlice(
@@ -29,8 +29,8 @@ const history = createSlice(
       syncHistory(state, action:PayloadAction<historyI[]>) {
         state.history = action.payload
       },
-      updateTotal(state, action:PayloadAction<number>) {
-        state.total = action.payload
+      updateTotal(state, action:PayloadAction<Record<string, number>>) {
+        state.totals = action.payload
       }
 
 

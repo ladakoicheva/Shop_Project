@@ -1,6 +1,6 @@
 import type { ResponseI } from "../../../../types/types";
 import type { historyI } from "../../../../types/types";
-import { collection, doc, getDocs, limit, orderBy, query, setDoc, startAfter, getDoc, updateDoc, where, increment, QueryDocumentSnapshot, type DocumentData } from "firebase/firestore";
+import { collection, doc, getDocs, limit, orderBy, query, startAfter, getDoc, updateDoc, where, increment, writeBatch, QueryDocumentSnapshot, type DocumentData } from "firebase/firestore";
 import { APP_DB } from "..";
 
 
@@ -34,9 +34,15 @@ export const getHistoryItem = async (uid: string, id: string): Promise<ResponseI
 export const saveHistory = async (data:historyI, uid:string,id:string): Promise<ResponseI<historyI | null>> => {
   
   try {
+    if (!data.currency || !Number.isFinite(data.totalSum)) {
+      return { ok: false, data: null, e: 'Invalid order currency or total' };
+    }
     const docLink = doc(APP_DB, "user", uid, 'history',id);
-    await setDoc(docLink, data, { merge: true });
-    console.log(data)
+    const userLink = doc(APP_DB, "user", uid);
+    const batch = writeBatch(APP_DB);
+    batch.set(docLink, data);
+    batch.set(userLink, { totalsByCurrency: { [data.currency]: increment(data.totalSum) } }, { merge: true });
+    await batch.commit();
     return { ok: true, data }
 
   } catch (e) {
@@ -91,20 +97,6 @@ export const getHistory = async (uid:string): Promise<ResponseI<historyI[] | nul
     return { ok: false, data: null, e: error }
   }
 }
-
-
-export const updateTotal = async (purchaseTotal:number, uid:string): Promise<ResponseI<null>> => {
-  try {
-    const docLink = doc(APP_DB, "user", uid);
-
-    await setDoc(docLink, { sum: increment(+purchaseTotal) },{merge:true});
-    return { ok: true, data: null }
-  } catch (e) {
-     const error = e as string
-    return { ok: false, data:null,e: error }
-  }
-
-}//!округлить
 
 
 // [a s d f g h j k l q]

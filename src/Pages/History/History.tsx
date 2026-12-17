@@ -20,9 +20,8 @@ export const History = () => {
 
   useEffect(() => {
     if (!user) return;
-    const callback = (data: number) => {
-      const total = +data;
-      dispatch(updateTotal(total));
+    const callback = (data: Record<string, number>) => {
+      dispatch(updateTotal(data));
     };
     const unsubscribe = connectLiveHistorySum(callback, user.uid!);
     return unsubscribe;
@@ -87,7 +86,9 @@ export const History = () => {
         </div>
         <div className={styles.totalBadge}>
           <span>Total Spent:</span>
-          <strong>{history.total.toLocaleString()} UAH</strong>
+          {Object.entries(history.totals).map(([currency, total]) => (
+            <strong key={currency}>{total.toFixed(2)} {currency}</strong>
+          ))}
         </div>
       </div>
       <div className={styles.cardsList}>

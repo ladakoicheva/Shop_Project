@@ -153,17 +153,23 @@ export const clientGetMessages = async (userEmail:string) => {
 }
 
 
-export const clientSendMessage = async(userEmail:string,  message:string ) => {
+export const clientSendMessage = async(userEmail:string,  message:string, file: File | null = null, uid: string) => {
   const colRef = doc(APP_DB, "messages", userEmail);
   const time = Date.now()
+  const id = uuidv4()
   const dataToSend :messageDataUserI= {
     [time]: {
       is: false,
       message,
-      id: uuidv4(),
+      id,
     }
   }
   try {
+    if (file) {
+      const res = await addImgToFirebase(file, id, uid);
+      if (!res.ok) return { ok: false, data: null, e: res.e };
+      dataToSend[time].file = res.data as string;
+    }
     await setDoc(colRef, {
       ...dataToSend,
       isIncoming: false,

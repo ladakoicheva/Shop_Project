@@ -4,20 +4,19 @@
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-  font-size: 1rem;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s ease;
+  position: relative;
 }
 
 .productCard:hover {
-  background: var(--bg-surface-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
   border-color: var(--border-active);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  background: var(--bg-surface-hover);
 }
 
 .product {
@@ -38,7 +37,7 @@
 .img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  background-color: #0B0D0E;
+  background-color: var(--bg-interactive);
   position: relative;
   display: flex;
   justify-content: center;
@@ -61,7 +60,7 @@
   position: absolute;
   bottom: 12px;
   right: 12px;
-  background-color: var(--accent-stock-bg);
+  background-color: #ffffff;
   color: var(--accent-stock);
   backdrop-filter: blur(8px);
   padding: 4px 10px;
@@ -72,6 +71,11 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.outOfStock {
+  color: var(--accent-danger);
+  border-color: var(--accent-danger);
 }
 
 .category {
@@ -128,32 +132,41 @@
 .basketBtns {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 8px;
+  border-radius: 9999px;
   font-family: var(--mono);
   font-weight: 600;
   color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .basketBtns button {
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  border: 1px solid var(--border-subtle);
+  border: none;
   background-color: var(--bg-interactive);
   color: var(--text-primary);
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 600;
   transition: all 0.2s ease;
+  cursor: pointer;
 }
 
 .basketBtns button:hover {
   background-color: var(--text-primary);
-  color: var(--bg-primary);
-  border-color: var(--text-primary);
+  color: var(--bg-surface);
+}
+
+.basketBtns button:active {
+  transform: scale(0.9);
 }
 
 .deleteBtn {
@@ -177,9 +190,9 @@
 }
 
 .deleteBtn:hover {
-  color: var(--accent-danger);
+  color: #ffffff;
   border-color: var(--accent-danger);
-  background: rgba(239, 68, 68, 0.2);
+  background: var(--accent-danger);
 }
 
 .editBtn {

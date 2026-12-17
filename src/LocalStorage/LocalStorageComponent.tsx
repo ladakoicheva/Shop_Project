@@ -20,28 +20,28 @@ export const LocalStorageComponent = () => {
    }, [basket])
   
   useEffect(() => {
-   
+     const controller = new AbortController();
+     dispatch(updateRates({}));
      const getRates = async () => {
       try {
-        const res = await fetch(`https://open.er-api.com/v6/latest/${currency}`);
+        const res = await fetch(`https://open.er-api.com/v6/latest/${currency}`, { signal: controller.signal });
+        if (!res.ok) throw new Error(`Exchange rate request failed: ${res.status}`);
         const data = await res.json();
-        
-        if (res.ok) {
-          const ratesObj = {
-            UAH: data.rates.UAH,
-            USD: data.rates.USD,
-          }
-          dispatch(updateRates(ratesObj))
+        const ratesObj = { UAH: data.rates?.UAH, USD: data.rates?.USD };
+        if (data.result !== 'success' || !Object.values(ratesObj).every((rate) => typeof rate === 'number' && Number.isFinite(rate) && rate > 0)) {
+          throw new Error('Invalid exchange rates');
         }
+        if (!controller.signal.aborted) dispatch(updateRates(ratesObj));
         } catch (e) {
-          console.log(e)
+          if (!controller.signal.aborted) console.error('Unable to load exchange rates:', e);
         }
     
       }
         getRates();
         
   
-  }, []) 
+    return () => controller.abort();
+  }, [currency, dispatch])
   
 
 

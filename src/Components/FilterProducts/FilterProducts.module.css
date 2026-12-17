@@ -11,16 +11,17 @@
   display: flex;
   align-items: center;
   width: 100%;
-  border-radius: 12px;
-  background-color: var(--bg-interactive);
+  border-radius: 9999px;
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-  transition: border-color 0.2s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
 }
 
 .filterGroup:focus-within {
-  border-color: var(--accent-brand);
+  border-color: var(--text-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .searchWrapper {
@@ -78,7 +79,9 @@
 }
 
 .categorySelect:focus,
-.priceSelect:focus {
+.priceSelect:focus,
+.categorySelect:hover,
+.priceSelect:hover {
   background-color: var(--bg-surface-hover) !important;
 }
 
@@ -101,8 +104,8 @@
     flex: none;
     border-right: none;
     border: 1px solid var(--border-subtle);
-    border-radius: 10px;
-    background-color: var(--bg-interactive);
+    border-radius: 9999px;
+    background-color: var(--bg-surface);
   }
 
   .searchInput {
@@ -123,7 +126,7 @@
     padding: 8px 12px !important;
     font-size: 0.82rem;
     border: 1px solid var(--border-subtle) !important;
-    border-radius: 10px !important;
-    background-color: var(--bg-interactive) !important;
+    border-radius: 9999px !important;
+    background-color: var(--bg-surface) !important;
   }
 }

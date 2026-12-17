@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react"
-import { minSort, maxSort } from "../../utils/sort";
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { convector } from "../../utils/convector";
 import ProductCard from "../../Components/ProductCard/ProductCard"
 import styles from './Products.module.css'
 import FilterProducts from "../../Components/FilterProducts/FilterProducts";
@@ -37,11 +37,6 @@ export default function Products() {
   });
   const { uid } = useParams();
   
-  useEffect(() => {
-  setShowProducts(products)
-},[products])
-
-
   useEffect(() => {
 
     const callBack = (data:settingsI) => {
@@ -105,7 +100,7 @@ export default function Products() {
 
 
 
-  const filterProducts = (text:string, category:string, price:string) => {
+  const filterProducts = useCallback((text:string, category:string, price:string) => {
     const search = text.toLowerCase();
 
     const filtered = products.filter((el) => {
@@ -115,11 +110,16 @@ export default function Products() {
       return checkText && checkCategory
     })
     if (price !== 'normal') {
-      const callback = price === 'min' ? minSort : maxSort
-      filtered.sort(callback)
+      filtered.sort((a, b) => {
+        const first = convector(auth.settings.currency, a.currency, a.price, auth.rates);
+        const second = convector(auth.settings.currency, b.currency, b.price, auth.rates);
+        if (first === null) return second === null ? 0 : 1;
+        if (second === null) return -1;
+        return price === 'min' ? first - second : second - first;
+      })
     }
     setShowProducts(filtered);
-  };
+  }, [products, auth.settings.currency, auth.rates]);
 
   const memoProducts = useMemo(() => {
     const products = showProducts.map((el) => {
@@ -143,7 +143,7 @@ export default function Products() {
               />}
               )
       return products
-  },[basket,auth.user,style,showProducts,favorites])
+  },[basket,auth,style,showProducts,favorites,dispatch])
 
 
   return (

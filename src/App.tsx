@@ -1,6 +1,6 @@
 import './App.css'
 import CurrentProductPage from './Pages/CurrentProductPage/СurrentProductPage.js'
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import AddProducts from './Pages/AddProdcuts.js';
 import Products from './Pages/ProductPage/Products.js';
 import Header from './Components/Header/Header.js';
@@ -21,7 +21,7 @@ import Chat from './Pages/BasketPage/userChatModal/Chat.js';
 
 
 function App() {
-  const { isAdmin } = useAppSelector((s) => s.auth)
+  const { isAdmin, user } = useAppSelector((s) => s.auth)
   const { isLoadingApp } = useAppSelector((s) => s.loading)
   
   const dispatch = useAppDispatch();
@@ -42,7 +42,7 @@ function App() {
       {!isAdmin && <Chat />}
            
       {!isAdmin ? <Routes>
-         
+        <Route path='/' element={<Navigate to={user?.uid ? `/products/${user.uid}` : '/add'} replace />} />
         <Route path='/add' element={<AddProducts />} />
         <Route path='/products/:uid' element={<Products />} />
         <Route path='/products/:uid/product/:id' element={<CurrentProductPage />} />
