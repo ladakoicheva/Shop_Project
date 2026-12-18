@@ -6,21 +6,13 @@ import { APP_AUTH } from "../../services/firebase";
 import type { AuthState, Settings, typeModalT, userAuth, userI} from "./type";
 import type { AppDispatch } from "../store";
 import type { ResponseI } from "../../../types/types";
+import { defaultSettings } from "./defaultSettings";
 
 
 const initialState : AuthState = {
   user: null,
   authMode: TYPE_MODAL.SIGN_UP,
-  settings: {
-    bgbg: "rgba(255,255,255)",
-    name: "shop",
-    namecolor: "rgba(255,242,242)",
-    namefontSize: "30",
-    pricecolor: "black",
-    pricefontSize: "24",
-    currency: "UAH",
-    // isAdmin:false, //!
-  },
+  settings: defaultSettings,
   rates: {},
   isAdmin: false,
   
@@ -74,7 +66,7 @@ export const onLogin = createAsyncThunk<
 );
 
 export const onRegistration = createAsyncThunk<
-  ResponseI<void>,
+  ResponseI<userI>,
   userI,
   { dispatch: AppDispatch }
 >(
@@ -86,7 +78,7 @@ export const onRegistration = createAsyncThunk<
       const user = { email: userData.data.email, uid: userData.data.uid }
       dispatch(changeUser(user))
     }
-    return { ok: userData.ok, code: userData.code }
+    return userData
   }
 )
 

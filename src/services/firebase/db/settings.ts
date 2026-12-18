@@ -1,8 +1,19 @@
 // saveUser.js
 import type { ResponseI } from "../../../../types/types";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { doc, getDoc, runTransaction, setDoc } from "firebase/firestore";
 import { APP_DB } from "..";
 import type { Settings } from "../../../redux/auth/type";
+import { defaultSettings } from "../../../redux/auth/defaultSettings";
+
+export const createDefaultSettings = async (uid: string): Promise<void> => {
+  const docLink = doc(APP_DB, "settings", uid);
+  await runTransaction(APP_DB, async (transaction) => {
+    const snapshot = await transaction.get(docLink);
+    if (!snapshot.exists()) {
+      transaction.set(docLink, { ...defaultSettings, isAdmin: false });
+    }
+  });
+};
 
 export const changeSettings = async (uid:string, data:Partial<Settings>):Promise<ResponseI<null>> => {
 

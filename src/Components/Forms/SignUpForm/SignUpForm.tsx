@@ -6,6 +6,7 @@ import { TYPE_MODAL } from '../typeModeHelper';
 import { onRegistration } from '../../../redux/auth/auth';
 import { changeAuthMode } from '../../../redux/auth/auth';
 import { useAppDispatch } from '../../../redux/type';
+import { completeRegistrationSettings } from '../../../services/firebase/auth';
 
 type props = {
   setModalOpen:(isOpen:boolean)=>void
@@ -14,6 +15,8 @@ type props = {
 export default function SignUpForm({ setModalOpen }:props) {
 
   const [backError, setBackError] = useState<string|null>(null);
+  const [pendingUid, setPendingUid] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const dispatch = useAppDispatch();
 
   const formik = useFormik({
@@ -23,7 +26,11 @@ export default function SignUpForm({ setModalOpen }:props) {
       confPassword: ''
     },
     onSubmit: values => {
-      userSignUp(values.email, values.password)
+      if (pendingUid) {
+        retrySettings();
+      } else {
+        userSignUp(values.email, values.password);
+      }
     },
     validationSchema: schema
 
@@ -31,15 +38,35 @@ export default function SignUpForm({ setModalOpen }:props) {
 
 
   const userSignUp = async (email: string, password:string) => {
+    setIsSubmitting(true);
     const userData = await dispatch(onRegistration({ email, password }));
-    const payload = userData.payload as { ok: boolean; code: string};
-    if (!payload.ok  ) {
-      setBackError(payload.code!)
-
+    const payload = userData.payload;
+    if (!payload || !payload.ok) {
+      if (payload?.data?.uid) {
+        setPendingUid(payload.data.uid);
+        setBackError('Your account was created, but its settings could not be saved. Please try again.');
+      } else {
+        setBackError(payload?.code || 'Unable to create your account. Please try again.');
+      }
     } else {
       setModalOpen(false) 
     }
+    setIsSubmitting(false);
   }
+
+  const retrySettings = async () => {
+    if (!pendingUid) return;
+    setIsSubmitting(true);
+    const result = await completeRegistrationSettings(pendingUid);
+    if (result.ok) {
+      setModalOpen(false);
+    } else {
+      setBackError(result.code === 'settings/user-changed'
+        ? 'The signed-in user changed. Sign in to the new account and contact support to complete setup.'
+        : 'Your account was created, but its settings could not be saved. Please try again.');
+    }
+    setIsSubmitting(false);
+  };
   return (
 
     <form className={styles.userForm} action="" onSubmit={formik.handleSubmit}>
@@ -65,8 +92,10 @@ export default function SignUpForm({ setModalOpen }:props) {
       ) : null}
 
       <p>Already have an account? <span onClick={() => dispatch(changeAuthMode(TYPE_MODAL.SIGN_IN))}>Sign In</span></p>
-      <button type='submit'>Sign Up</button>
-      {backError && <div className="error">{backError}</div>}
+      {pendingUid
+        ? <button type="button" disabled={isSubmitting} onClick={retrySettings}>Retry settings setup</button>
+        : <button type='submit' disabled={isSubmitting}>Sign Up</button>}
+      {backError && <div className="error" role="alert">{backError}</div>}
     </form>
 
   )

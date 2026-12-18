@@ -9,6 +9,7 @@ import { connectLiveSetting } from "../services/firebase/socket/setting";
 import { updateStyles } from "./auth/auth";
 import type { settingsI } from "../../types/types";
 import { getIsAdmin } from "./auth/auth";
+import { defaultSettings } from "./auth/defaultSettings";
 
 
 export const connectToApp = createAsyncThunk<
@@ -40,15 +41,19 @@ export const connectToApp = createAsyncThunk<
       // const store: RootState = getState();
      
       // autorisation start
+      let unsubscribeSettings: (() => void) | undefined;
       onAuthStateChanged(APP_AUTH, (user) => {
         console.log('auth changed')
+          unsubscribeSettings?.();
+          dispatch(getIsAdmin(false));
+          dispatch(updateStyles(defaultSettings));
           if (user) {
           const userData = {
           uid: user!.uid,
           email: user!.email!
         }
             dispatch(changeUser(userData))
-            connectLiveSetting(callBack, user.uid);
+            unsubscribeSettings = connectLiveSetting(callBack, user.uid);
             
             
           } else {
