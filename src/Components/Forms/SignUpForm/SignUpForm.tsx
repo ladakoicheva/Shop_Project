@@ -40,13 +40,15 @@ export default function SignUpForm({ setModalOpen }:props) {
   const userSignUp = async (email: string, password:string) => {
     setIsSubmitting(true);
     const userData = await dispatch(onRegistration({ email, password }));
-    const payload = userData.payload;
-    if (!payload || !payload.ok) {
-      if (payload?.data?.uid) {
+    if (!onRegistration.fulfilled.match(userData)) {
+      setBackError('Unable to create your account. Please try again.');
+    } else if (!userData.payload.ok) {
+      const payload = userData.payload;
+      if (payload.data?.uid) {
         setPendingUid(payload.data.uid);
         setBackError('Your account was created, but its settings could not be saved. Please try again.');
       } else {
-        setBackError(payload?.code || 'Unable to create your account. Please try again.');
+        setBackError(payload.code || 'Unable to create your account. Please try again.');
       }
     } else {
       setModalOpen(false) 
