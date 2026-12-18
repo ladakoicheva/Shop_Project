@@ -21,6 +21,8 @@ export default function ExampleProductCard({ openStyle, getStyle }:props) {
   const [colorName, fontSizeName] = getStyle('name');
   const [colorPrice, fontSizePrice] = getStyle('price');
   const [bgColor] = getStyle('bg');
+  const nameStyle = { color: colorName, '--configured-font-size': `${fontSizeName}px` };
+  const priceStyle = { width: 'fit-content', color: colorPrice, '--configured-font-size': `${fontSizePrice}px` };
 
   return (
     <>
@@ -42,12 +44,12 @@ export default function ExampleProductCard({ openStyle, getStyle }:props) {
               
               openStyle([styleConfig.color, styleConfig.fontSize], typeStyleE.name
               )
-            }} style={{ color: colorName, fontSize: `${fontSizeName}px` }} slot={keyStyle.nameColor}>Product name</h3>
+            }} style={nameStyle} slot={keyStyle.nameColor}>Product name</h3>
           </div>
 
           <section className={style.info} slot={keyStyle.bottomBG}>
             <div slot={keyStyle.bottomBG} className={style.buyInfo} style={{ width: 'fit-content' }}>
-              <h2 style={{ width: 'fit-content', color: colorPrice, fontSize: `${fontSizePrice}px` }} slot={keyStyle.priceColor} onClick={() => {
+              <h2 style={priceStyle} slot={keyStyle.priceColor} onClick={() => {
              
                 openStyle([styleConfig.color, styleConfig.fontSize], typeStyleE.price)
               }}> 200 USD</h2>

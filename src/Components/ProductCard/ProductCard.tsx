@@ -38,6 +38,10 @@ function ProductCard({ product, onEdit, style, basketContext ,auth, isFavorit}:p
   const params = useParams<{uid:string}>();
   const isOwner = params.uid === user?.uid;
   const dispatch = useAppDispatch()
+  const nameStyle = {
+    color: style.namecolor === "rgba(255,242,242)" ? "var(--text-primary)" : style.namecolor,
+    '--configured-font-size': `${style.namefontSize}px`,
+  };
   const deleteItem = async () => {
     if (!user?.uid) return;
   
@@ -64,7 +68,7 @@ function ProductCard({ product, onEdit, style, basketContext ,auth, isFavorit}:p
 
         <div className={styles.product}>
           
-          <h3 style={{ color: style.namecolor === "rgba(255,242,242)" ? "var(--text-primary)" : style.namecolor, fontSize: `${style.namefontSize}px` }}>{product.name}</h3>
+          <h3 style={nameStyle}>{product.name}</h3>
           <div className={styles.rating}>
             <Image src={isFavorit ? images.star.on : images.star.off} defaultSRC={images.star.off} onClick={onFavClick} className='fav' alt="favorite star" />
           </div>
